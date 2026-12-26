@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment – QueueLess</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page="student-booking">
+<div class="dashboard-layout">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="ql-sidebar" id="qlSidebar">
+        <div class="ql-sidebar-brand">
+            <div>
+                <a class="ql-logo light" href="/student/dashboard.html">
+                    <span class="ql-logo-icon"><i class="bi bi-ticket-perforated-fill"></i></span>
+                    <span>QueueLess</span>
+                </a>
+                <div class="ql-sidebar-role">Student Portal</div>
+            </div>
+        </div>
+        <nav class="ql-sidebar-nav">
+            <a class="ql-sidebar-link" href="/student/dashboard.html"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+            <a class="ql-sidebar-link" href="/student/services.html"><i class="bi bi-building"></i> Available Services</a>
+            <a class="ql-sidebar-link active" href="/student/booking.html"><i class="bi bi-calendar-plus"></i> Book Appointment</a>
+            <a class="ql-sidebar-link" href="/student/my-token.html"><i class="bi bi-ticket-detailed"></i> My Token</a>
+            <a class="ql-sidebar-link" href="/student/queue.html"><i class="bi bi-broadcast"></i> Live Queue</a>
+            <a class="ql-sidebar-link" href="/student/history.html"><i class="bi bi-clock-history"></i> Appointment History</a>
+            <a class="ql-sidebar-link" href="/student/profile.html"><i class="bi bi-person-circle"></i> My Profile</a>
+        </nav>
+        <div class="ql-sidebar-footer">
+            <button type="button" class="ql-sidebar-link logout-btn" data-logout-btn>
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <div class="ql-main">
+        <header class="ql-topbar">
+            <div class="d-flex align-items-center gap-3">
+                <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn"><i class="bi bi-list"></i></button>
+                <h1 class="ql-topbar-title">Book Appointment</h1>
+            </div>
+            <div class="ql-user-chip">
+                <span class="ql-avatar" data-user-avatar>S</span>
+                <div class="user-meta lh-sm">
+                    <div class="small fw-semibold" style="color: var(--dark-plum);" data-user-name>Student</div>
+                    <div class="muted-text" style="font-size: 0.72rem;" data-user-student-id>ID</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="ql-content">
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="ql-panel">
+                        <div class="ql-panel-header">
+                            <h6 class="ql-panel-title"><i class="bi bi-calendar-plus me-2"></i>Generate a Digital Token</h6>
+                        </div>
+                        <div class="ql-panel-body">
+                            <form id="bookingForm">
+                                <div class="mb-3">
+                                    <label for="serviceId" class="form-label">Select Campus Service</label>
+                                    <select class="form-select" id="serviceId" required>
+                                        <option value="">Loading services...</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="bookingDate" class="form-label">Appointment Date</label>
+                                    <input type="date" class="form-control" id="bookingDate" required>
+                                    <div class="small muted-text mt-1">Tokens reset every new date and can be booked up to 14 days ahead.</div>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="notes" class="form-label">Purpose / Notes (Optional)</label>
+                                    <textarea class="form-control" id="notes" rows="3" maxlength="255" placeholder="e.g. Bonafide certificate request or hall ticket inquiry"></textarea>
+                                </div>
+                                <button type="submit" class="btn-ql-primary w-100 py-2">
+                                    <i class="bi bi-ticket-perforated"></i> Book Token
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="ql-panel h-100">
+                        <div class="ql-panel-header">
+                            <h6 class="ql-panel-title"><i class="bi bi-info-circle me-2"></i>Service Details</h6>
+                        </div>
+                        <div class="ql-panel-body" id="selectedServiceInfo">
+                            <div class="empty-state py-4">
+                                <i class="bi bi-cursor"></i>
+                                <p class="small mb-0">Select a service on the left to view live queue details and processing time.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bookingConfirmationBox" class="d-none mt-2"></div>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/booking.js"></script>
+</body>
+</html>

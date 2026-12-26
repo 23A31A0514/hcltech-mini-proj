@@ -1,0 +1,416 @@
+/* ============================================================================
+   QueueLess – Student & Admin Dashboard Layout
+   ============================================================================ */
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    background: var(--pearl-white);
+}
+
+/* Dark Plum Sidebar */
+.ql-sidebar {
+    width: 265px;
+    background: linear-gradient(180deg, var(--dark-plum), var(--dark-plum-deep));
+    color: var(--pure-white);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1040;
+    transition: transform 0.28s ease;
+    box-shadow: 6px 0 28px rgba(53, 28, 53, 0.14);
+}
+
+.ql-sidebar-brand {
+    padding: 1.5rem 1.35rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ql-sidebar-role {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.55rem;
+    border-radius: 50px;
+    background: rgba(248, 200, 220, 0.18);
+    color: var(--baby-pink);
+    margin-top: 0.35rem;
+}
+
+.ql-sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.1rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ql-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.72rem 1rem;
+    border-radius: 12px;
+    color: rgba(255, 249, 252, 0.78);
+    font-weight: 500;
+    font-size: 0.93rem;
+    transition: var(--transition);
+}
+
+.ql-sidebar-link i {
+    font-size: 1.12rem;
+    width: 22px;
+    text-align: center;
+}
+
+.ql-sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--pure-white);
+}
+
+.ql-sidebar-link.active {
+    background: var(--baby-pink);
+    color: var(--dark-plum);
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(248, 200, 220, 0.25);
+}
+
+.ql-sidebar-footer {
+    padding: 1rem 0.85rem 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ql-sidebar-link.logout-btn {
+    width: 100%;
+    border: none;
+    background: rgba(220, 100, 122, 0.15);
+    color: #FFC4CF;
+    cursor: pointer;
+    text-align: left;
+}
+
+.ql-sidebar-link.logout-btn:hover {
+    background: var(--danger);
+    color: var(--pure-white);
+}
+
+/* Main Content */
+.ql-main {
+    margin-left: 265px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ql-topbar {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.95rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.ql-topbar-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--dark-plum);
+    margin: 0;
+}
+
+.ql-user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--light-pink-bg);
+    border: 1px solid var(--border-color);
+    padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    border-radius: 50px;
+}
+
+.ql-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--dark-plum);
+    color: var(--baby-pink);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ql-content {
+    padding: 1.75rem;
+    flex: 1;
+}
+
+/* Welcome Banner */
+.welcome-banner {
+    background: linear-gradient(125deg, var(--light-pink-bg), var(--soft-lavender-light));
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.6rem 1.85rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Stat KPI Cards */
+.stat-card {
+    background: var(--pure-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.3rem 1.4rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: var(--transition);
+    height: 100%;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+.stat-icon.pink { background: var(--light-pink-bg); color: var(--accent-rose); }
+.stat-icon.lavender { background: var(--soft-lavender); color: var(--dark-plum); }
+.stat-icon.green { background: var(--success-bg); color: var(--success); }
+.stat-icon.amber { background: var(--warning-bg); color: #C28325; }
+.stat-icon.rose { background: var(--danger-bg); color: var(--danger); }
+
+.stat-number {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--dark-plum);
+    line-height: 1.1;
+}
+
+.stat-caption {
+    font-size: 0.83rem;
+    color: var(--muted-text);
+    font-weight: 500;
+    margin-top: 0.2rem;
+}
+
+/* Panel Card */
+.ql-panel {
+    background: var(--pure-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.ql-panel-header {
+    padding: 1.1rem 1.4rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background: var(--pure-white);
+}
+
+.ql-panel-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    margin: 0;
+    color: var(--dark-plum);
+}
+
+.ql-panel-body {
+    padding: 1.4rem;
+}
+
+/* Tables */
+.ql-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.ql-table th {
+    background: var(--light-pink-bg);
+    color: var(--dark-plum);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.ql-table td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+
+.ql-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ql-table tbody tr:hover {
+    background: #FFF7FA;
+}
+
+/* Digital Token Ticket Card */
+.token-ticket {
+    background: var(--pure-white);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.token-ticket-header {
+    background: linear-gradient(135deg, var(--dark-plum), var(--dark-plum-soft));
+    color: var(--pure-white);
+    padding: 2rem 1.75rem;
+    text-align: center;
+    position: relative;
+}
+
+.token-ticket-value {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3.1rem;
+    font-weight: 800;
+    color: var(--baby-pink);
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    margin: 0.45rem 0;
+}
+
+.token-ticket-divider {
+    border-top: 2px dashed var(--border-color);
+    margin: 0 1.25rem;
+    position: relative;
+}
+
+.token-ticket-body {
+    padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.token-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.58rem 0;
+    border-bottom: 1px solid var(--light-pink-bg);
+    font-size: 0.93rem;
+}
+
+.token-detail-row:last-child {
+    border-bottom: none;
+}
+
+.token-detail-label {
+    color: var(--muted-text);
+}
+
+.token-detail-value {
+    font-weight: 600;
+    color: var(--dark-plum);
+}
+
+/* Queue Progress Bar */
+.queue-progress-wrap {
+    background: var(--soft-lavender-light);
+    border-radius: 50px;
+    height: 14px;
+    overflow: hidden;
+    border: 1px solid var(--soft-lavender);
+}
+
+.queue-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-rose), var(--baby-pink));
+    border-radius: 50px;
+    transition: width 0.5s ease;
+}
+
+.queue-live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--success);
+    display: inline-block;
+    animation: pulseLive 1.8s infinite;
+}
+
+@keyframes pulseLive {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(1.25); }
+}
+
+/* Mobile Sidebar Backdrop */
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(38, 18, 38, 0.45);
+    z-index: 1035;
+}
+
+.sidebar-toggle-btn {
+    display: none;
+    border: 1px solid var(--border-color);
+    background: var(--light-pink-bg);
+    color: var(--dark-plum);
+    border-radius: 10px;
+    padding: 0.4rem 0.65rem;
+    font-size: 1.2rem;
+}
+
+.token-code-chip {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    color: var(--dark-plum);
+    background: var(--soft-lavender-light);
+    border: 1px solid var(--soft-lavender);
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+    display: inline-block;
+    font-size: 0.86rem;
+}

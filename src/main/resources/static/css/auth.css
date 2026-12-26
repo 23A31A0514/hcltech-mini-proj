@@ -1,0 +1,121 @@
+/* ============================================================================
+   QueueLess – Authentication Pages Styling
+   ============================================================================ */
+
+.auth-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(233, 221, 245, 0.85), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(248, 200, 220, 0.6), transparent 45%),
+        var(--pearl-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.auth-shell {
+    width: 100%;
+    max-width: 1020px;
+    background: var(--pure-white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+}
+
+.auth-shell.narrow {
+    max-width: 900px;
+    grid-template-columns: 0.95fr 1.05fr;
+}
+
+.auth-visual {
+    background: linear-gradient(155deg, var(--dark-plum), var(--dark-plum-soft));
+    color: var(--pure-white);
+    padding: 2.75rem 2.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+.auth-visual::after {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: rgba(248, 200, 220, 0.12);
+    bottom: -60px;
+    right: -60px;
+    pointer-events: none;
+}
+
+.auth-visual h2 {
+    color: var(--pure-white);
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+}
+
+.auth-visual p {
+    color: rgba(255, 249, 252, 0.8);
+    font-size: 0.95rem;
+}
+
+.auth-perk {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.95rem;
+    font-size: 0.9rem;
+    color: rgba(255, 249, 252, 0.92);
+}
+
+.auth-perk i {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(248, 200, 220, 0.18);
+    color: var(--baby-pink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.auth-form-panel {
+    padding: 2.5rem 2.5rem;
+    background: var(--pure-white);
+}
+
+.auth-form-panel h3 {
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.auth-demo-box {
+    background: var(--soft-lavender-light);
+    border: 1px dashed var(--accent-rose);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    font-size: 0.84rem;
+    color: var(--dark-plum);
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--muted-text);
+    cursor: pointer;
+    padding: 4px 6px;
+}
+
+.password-toggle-btn:hover {
+    color: var(--dark-plum);
+}

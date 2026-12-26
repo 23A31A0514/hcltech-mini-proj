@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard – QueueLess</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page="admin-dashboard">
+<div class="dashboard-layout">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="ql-sidebar" id="qlSidebar">
+        <div class="ql-sidebar-brand">
+            <div>
+                <a class="ql-logo light" href="/admin/dashboard.html">
+                    <span class="ql-logo-icon"><i class="bi bi-ticket-perforated-fill"></i></span>
+                    <span>QueueLess</span>
+                </a>
+                <div class="ql-sidebar-role">Admin Portal</div>
+            </div>
+        </div>
+        <nav class="ql-sidebar-nav">
+            <a class="ql-sidebar-link active" href="/admin/dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <a class="ql-sidebar-link" href="/admin/services.html"><i class="bi bi-building-gear"></i> Manage Services</a>
+            <a class="ql-sidebar-link" href="/admin/appointments.html"><i class="bi bi-calendar2-week"></i> All Appointments</a>
+            <a class="ql-sidebar-link" href="/admin/queue-management.html"><i class="bi bi-megaphone"></i> Queue Control</a>
+            <a class="ql-sidebar-link" href="/admin/students.html"><i class="bi bi-people"></i> Manage Students</a>
+            <a class="ql-sidebar-link" href="/admin/analytics.html"><i class="bi bi-bar-chart-line"></i> Analytics</a>
+        </nav>
+        <div class="ql-sidebar-footer">
+            <button type="button" class="ql-sidebar-link logout-btn" data-logout-btn>
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <div class="ql-main">
+        <header class="ql-topbar">
+            <div class="d-flex align-items-center gap-3">
+                <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn"><i class="bi bi-list"></i></button>
+                <h1 class="ql-topbar-title">Admin Dashboard</h1>
+            </div>
+            <div class="ql-user-chip">
+                <span class="ql-avatar" data-user-avatar>A</span>
+                <div class="user-meta lh-sm">
+                    <div class="small fw-semibold" style="color: var(--dark-plum);" data-user-name>Admin</div>
+                    <div class="muted-text" style="font-size: 0.72rem;">Administrator</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="ql-content">
+            <div class="welcome-banner">
+                <div>
+                    <h4 class="fw-bold mb-1">Campus Queue Overview</h4>
+                    <p class="muted-text small mb-0">Live metrics pulled directly from MySQL. Most-used service: <strong id="mostUsedServiceName" style="color: var(--dark-plum);">—</strong> (<span id="mostUsedServiceCount">0 bookings</span>)</p>
+                </div>
+                <a href="/admin/queue-management.html" class="btn-ql-primary">
+                    <i class="bi bi-megaphone"></i> Open Queue Control
+                </a>
+            </div>
+
+            <!-- 6 KPI Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6 col-xl-4 col-xxl-2">
+                    <div class="stat-card">
+                        <div class="stat-icon lavender"><i class="bi bi-people"></i></div>
+                        <div><div class="stat-number" id="statTotalStudents">0</div><div class="stat-caption">Students</div></div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-4 col-xxl-2">
+                    <div class="stat-card">
+                        <div class="stat-icon pink"><i class="bi bi-calendar-day"></i></div>
+                        <div><div class="stat-number" id="statTodayAppointments">0</div><div class="stat-caption">Today's Total</div></div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-4 col-xxl-2">
+                    <div class="stat-card">
+                        <div class="stat-icon amber"><i class="bi bi-hourglass-split"></i></div>
+                        <div><div class="stat-number" id="statWaiting">0</div><div class="stat-caption">Waiting Today</div></div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-4 col-xxl-2">
+                    <div class="stat-card">
+                        <div class="stat-icon lavender"><i class="bi bi-broadcast"></i></div>
+                        <div><div class="stat-number" id="statServing">0</div><div class="stat-caption">Now Serving</div></div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-4 col-xxl-2">
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="bi bi-check2-circle"></i></div>
+                        <div><div class="stat-number" id="statCompleted">0</div><div class="stat-caption">Completed</div></div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-4 col-xxl-2">
+                    <div class="stat-card">
+                        <div class="stat-icon rose"><i class="bi bi-x-circle"></i></div>
+                        <div><div class="stat-number" id="statCancelled">0</div><div class="stat-caption">Cancelled</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-7">
+                    <div class="ql-panel h-100">
+                        <div class="ql-panel-header">
+                            <h6 class="ql-panel-title"><i class="bi bi-bar-chart me-2"></i>Daily Bookings (Last 7 Days)</h6>
+                        </div>
+                        <div class="ql-panel-body" style="height: 290px;">
+                            <canvas id="dailyBookingsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="ql-panel h-100">
+                        <div class="ql-panel-header">
+                            <h6 class="ql-panel-title"><i class="bi bi-pie-chart me-2"></i>Service-Wise Distribution</h6>
+                        </div>
+                        <div class="ql-panel-body" style="height: 290px;">
+                            <canvas id="serviceDistributionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tables Row -->
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="ql-panel h-100">
+                        <div class="ql-panel-header">
+                            <h6 class="ql-panel-title"><i class="bi bi-building me-2"></i>Current Queue Status</h6>
+                            <a href="/admin/queue-management.html" class="small fw-semibold">Control <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="ql-table">
+                                <thead><tr><th>Service</th><th>Serving</th><th>Queue</th><th>Today</th><th>Status</th></tr></thead>
+                                <tbody id="adminQueueStatusBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="ql-panel h-100">
+                        <div class="ql-panel-header">
+                            <h6 class="ql-panel-title"><i class="bi bi-clock-history me-2"></i>Recent Appointments</h6>
+                            <a href="/admin/appointments.html" class="small fw-semibold">View All <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="ql-table">
+                                <thead><tr><th>Token</th><th>Student</th><th>Service</th><th>Date</th><th>Status</th></tr></thead>
+                                <tbody id="adminRecentAppointmentsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/admin-dashboard.js"></script>
+</body>
+</html>

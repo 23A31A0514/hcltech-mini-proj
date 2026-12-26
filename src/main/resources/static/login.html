@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login – QueueLess</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="auth-page">
+
+<div class="auth-shell narrow">
+    <div class="auth-visual">
+        <div>
+            <a class="ql-logo light mb-4" href="/index.html">
+                <span class="ql-logo-icon"><i class="bi bi-ticket-perforated-fill"></i></span>
+                <span>QueueLess</span>
+            </a>
+            <h2 class="mt-4">Welcome Back, Student!</h2>
+            <p class="mb-4">Sign in to book digital tokens, monitor live campus queues, and manage all your college appointments.</p>
+            <div class="auth-perk"><i class="bi bi-ticket-perforated"></i><span>Instant digital token generation</span></div>
+            <div class="auth-perk"><i class="bi bi-broadcast"></i><span>Live queue position updates</span></div>
+            <div class="auth-perk"><i class="bi bi-clock-history"></i><span>Complete appointment history</span></div>
+        </div>
+        <div class="small" style="color: rgba(255,249,252,0.68);">
+            Are you an administrator?
+            <a href="/admin-login.html" style="color: var(--baby-pink); font-weight: 600;">Go to Admin Login</a>
+        </div>
+    </div>
+
+    <div class="auth-form-panel">
+        <a href="/index.html" class="small muted-text d-inline-flex align-items-center gap-1 mb-3">
+            <i class="bi bi-arrow-left"></i> Back to Home
+        </a>
+        <h3>Student Login</h3>
+        <p class="muted-text small mb-4">Enter your registered college email and password.</p>
+
+        <form id="studentLoginForm" novalidate>
+            <div class="mb-3">
+                <label for="email" class="form-label">College Email</label>
+                <input type="email" class="form-control" id="email" placeholder="you@college.edu" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <div class="position-relative">
+                    <input type="password" class="form-control pe-5" id="password" placeholder="Enter your password" required>
+                    <button type="button" class="password-toggle-btn" data-toggle-password="password" aria-label="Toggle password">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                    <label class="form-check-label small muted-text" for="rememberMe">Remember me</label>
+                </div>
+                <a href="#" class="small fw-semibold" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn-ql-primary w-100 py-2">Sign In</button>
+        </form>
+
+        <div class="auth-demo-box mt-4">
+            <strong><i class="bi bi-info-circle me-1"></i>Demo Student Account:</strong><br>
+            Email: <code>ananya.sharma@college.edu</code> &bull; Password: <code>Student@123</code>
+        </div>
+
+        <p class="text-center small muted-text mt-4 mb-0">
+            New to QueueLess? <a href="/register.html" class="fw-semibold">Create Student Account</a>
+        </p>
+    </div>
+</div>
+
+<!-- Forgot Password Modal -->
+<div class="modal fade" id="forgotPasswordModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Reset Password</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="forgotPasswordForm">
+                <div class="modal-body">
+                    <p class="small muted-text">Enter your registered college email address to receive password reset guidance.</p>
+                    <label for="forgotEmail" class="form-label">College Email</label>
+                    <input type="email" id="forgotEmail" class="form-control" placeholder="you@college.edu" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-ql-outline" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn-ql-primary">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>
